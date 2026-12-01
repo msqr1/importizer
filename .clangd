@@ -3,9 +3,7 @@ Index:
 
 InlayHints:
   Enabled: true
-  ParameterNames: true
-  DeducedTypes: true
-  Designators: true
+  DefaultArguments: true
   BlockEnd: true
 
 Hover:

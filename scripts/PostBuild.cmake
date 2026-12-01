@@ -5,12 +5,16 @@ if(NOT runMode STREQUAL "SCRIPT")
   message(FATAL_ERROR "File must run in cmake -P script mode.")
 endif()
 
+if(NOT DEFINED COMPILER)
+  message(FATAL_ERROR "Missing compiler, specify with -DCOMPILER=")
+endif()
+
 if(NOT DEFINED BIN_PATH)
-  message(FATAL_ERROR "Missing binary's path, specify one with -DBIN_PATH=")
+  message(FATAL_ERROR "Missing binary's path, specify with -DBIN_PATH=")
 endif()
 
 if(NOT DEFINED PREDICTABLE_DIR)
-  message(FATAL_ERROR "Missing predictable directory, specify one with -DPREDICTABLE_DIR=")
+  message(FATAL_ERROR "Missing predictable directory, specify with -DPREDICTABLE_DIR=")
 endif()
 
 cmake_path(GET BIN_PATH PARENT_PATH binDir)
@@ -22,9 +26,17 @@ if(POLICY CMP0207)
   cmake_policy(SET CMP0207 NEW)
 endif()
 
-# Windows has no rpath so we symlink deps next to the binary post-build.
-# For post-install, CMake install(RUNTIME_DEPENDENCIES) does the same thing.
+# Windows has no rpath so we must symlink deps next to the binary post-build.
+# To find linker-injected deps we ask the compiler driver for help.
 if(WIN32)
+  execute_process(
+    COMMAND "${COMPILER}" --print-resource-dir
+    OUTPUT_VARIABLE resourceDir
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY
+  )
+  file(GLOB clangLibDirs "${resourceDir}/lib/*")
+
   # Exclude Windows UCRT
   file(GET_RUNTIME_DEPENDENCIES
     RESOLVED_DEPENDENCIES_VAR deps
@@ -34,8 +46,9 @@ if(WIN32)
       [[^ext-ms-.*]]
     POST_EXCLUDE_REGEXES
       [[^.*[\\/]system32[\\/].*]]
-    DIRECTORIES "${SEARCH_DIRS}"
+    DIRECTORIES ${clangLibDirs}
   )
+
   foreach(dep IN LISTS deps)
     cmake_path(GET dep FILENAME depName)
 

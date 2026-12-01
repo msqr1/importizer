@@ -63,7 +63,7 @@ link:{repo-url}/releases[releases page], latest version recommended.
 * *Bleeding edge:* Download "nightly" builds from the
 link:{repo-url}/releases/tag/continuous[continuous release].
 
-== Configuration and usage
+== Configuration
 Importizer primarily uses a YAML configuration file, along a few command-line options.
 
 === Command-line interface (CLI)
@@ -166,3 +166,18 @@ explicit:
     - -I3rd-party/llvm/include
     - -I3rd-party/doctest/include
 ----
+
+== Notes
+=== Permission denied
+Can happen on MacOS and Linux due to Github Release not preserving executable permissions bits.
+[bash,]
+----
+# Make the binary executable again
+chmod +x [bin]
+----
+
+=== App alerts
+Can happens on MacOS, see https://support.apple.com/en-us/102445#openanyway[here] on how to ignore
+them.
+Don't worry, importizer is safe, it's just I don't have the resources for
+https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution[notarization].

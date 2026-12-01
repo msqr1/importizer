@@ -28,12 +28,12 @@ usePCH(importizer)
 
 add_custom_target(importizer-post-build ALL
   COMMAND "${CMAKE_COMMAND}"
-    "-DSEARCH_DIRS=$<$<CONFIG:Debug>:${clangLibPath}>"
+    "-DCOMPILER=${CMAKE_CXX_COMPILER}"
     "-DBIN_PATH=$<TARGET_FILE:importizer>"
     "-DPREDICTABLE_DIR=${CMAKE_BINARY_DIR}/importizer"
     -P "${scriptsDir}/PostBuild.cmake"
-  COMMENT ""
   VERBATIM
+  USES_TERMINAL
 )
 add_dependencies(importizer-post-build importizer)
 
@@ -47,6 +47,8 @@ if(LINUX)
   )
 elseif(WIN32)
   # Exclude Windows UCRT, every Windows machine have it.
+  # Deps are already next to the binary from post-build, so CMake install(RUNTIME_DEPENDENCIES)
+  # grabs them there without needing libLocations
   install(
     TARGETS importizer
     DESTINATION .

@@ -18,11 +18,11 @@ usePCH(test-tool)
 
 add_custom_target(test-tool-post-build ALL
   COMMAND "${CMAKE_COMMAND}"
-    "-DSEARCH_DIRS=$<$<CONFIG:Debug>:${clangLibPath}>"
+    "-DCOMPILER=${CMAKE_CXX_COMPILER}"
     "-DBIN_PATH=$<TARGET_FILE:test-tool>"
     "-DPREDICTABLE_DIR=${CMAKE_BINARY_DIR}/testing"
     -P "${scriptsDir}/PostBuild.cmake"
-  COMMENT ""
   VERBATIM
+  USES_TERMINAL
 )
 add_dependencies(test-tool-post-build test-tool)

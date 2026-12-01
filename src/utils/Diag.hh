@@ -27,10 +27,10 @@ class LogConfig {
 public:
   LogConfig() = default;
   void set(char const *prog, llvm::raw_ostream *stream) noexcept;
-  void set(const LogConfig &cfg) noexcept;
+  void set(LogConfig const &cfg) noexcept;
   [[nodiscard]] auto prog() const noexcept -> char const *;
   [[nodiscard]] auto stream() const noexcept -> llvm::raw_ostream *;
-} extern globalLogCfg; // NOLINT
+} extern globalLogCfg; // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 
 // Log an error to the global output stream
 template <typename... Ts> void logErr(char const *fmt, Ts &&...args) noexcept {
@@ -50,5 +50,5 @@ template <typename... Ts> void logWarning(char const *fmt, Ts &&...args) noexcep
 class ErrorLogger {
 public:
   // Adding noexcept fails llvm::handleError signature check.
-  auto operator()(const llvm::ErrorInfoBase &errInfo) const -> llvm::Error;
+  auto operator()(llvm::ErrorInfoBase const &errInfo) const -> llvm::Error;
 };

@@ -6,15 +6,15 @@ if(NOT runMode STREQUAL "SCRIPT")
 endif()
 
 if(NOT DEFINED TYPE)
-  message(FATAL_ERROR "Missing distribution type, specify one with -DTYPE=")
+  message(FATAL_ERROR "Missing distribution type, specify with -DTYPE=")
 endif()
 
 if(NOT DEFINED BUILD_DIR)
-  message(FATAL_ERROR "Missing build directory, specify one with -DBUILD_DIR=")
+  message(FATAL_ERROR "Missing build directory, specify with -DBUILD_DIR=")
 endif()
 
 if(NOT DEFINED OUT_DIR)
-  message(FATAL_ERROR "Missing out directory, specify one with -DOUT_DIR=")
+  message(FATAL_ERROR "Missing out directory, specify with -DOUT_DIR=")
 endif()
 
 set(knownTypes "Debug;Release")

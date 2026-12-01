@@ -11,7 +11,7 @@ auto EmptyErr::convertToErrorCode() const noexcept -> std::error_code {
   return llvm::inconvertibleErrorCode();
 }
 
-LogConfig globalLogCfg{}; // NOLINT
+LogConfig globalLogCfg{}; // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 
 void LogConfig::set(char const *prog, llvm::raw_ostream *stream) noexcept {
   assert(prog != nullptr && stream != nullptr);
@@ -44,7 +44,7 @@ auto ErrorLogger::operator()(llvm::ErrorInfoBase const &errInfo) const -> llvm::
 #if __has_feature(address_sanitizer)
 extern "C" __attribute__((visibility("default"))) auto __asan_default_options() -> char const * {
   return ":strict_string_checks=1"
-#ifndef WIN32
+#ifndef _WIN32
          ":detect_leaks=1"
 #endif
 #ifndef __APPLE__

@@ -77,7 +77,7 @@ if ($cmakePrefix.Equals(":bundled")) {
   $components.Add("Microsoft.VisualStudio.Component.VC.CMake.Project")
 }
 $opts.FileName = $vswhere
-$opts.Arguments = "-property installationPath -version `"[17.4,)`" -utf8 -latest -requires " +
+$opts.Arguments = "-products * -prerelease -version `"[17.4,)`" -latest -property installationPath -requires " +
 "$components"
 $proc = [Diagnostics.Process]::Start($opts)
 $vsPrefix = $proc.StandardOutput.ReadToEnd().Trim()

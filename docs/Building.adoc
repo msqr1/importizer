@@ -85,7 +85,7 @@ if you match the toolchain below that was used to build it.
 |Toolchain
 |clang, ld.lld 22.1.3{plus}
 |Apple clang 21.0.0{plus}, ld-prime
-|clang-cl, lld-link, llvm-ml^2^
+|clang, lld-link, llvm-ml^2^
 
 |Backend
 |Alpine Linux {alpine-v}
@@ -97,9 +97,8 @@ if you match the toolchain below that was used to build it.
 .. Available on all supported OS'es and architectures.
 .. Can generate a JSON compilation database.
 .. Usable as both multi-config and single-config generator.
-. 20.1.8{plus} on AMD64, 22.1.8{plus} on ARM64.
-We're replacing MSVC toolchain here.
-. Used strictly to provide the Windows SDK.
+. 20.1.8{plus} on AMD64, 22.1.8{plus} on ARM64
+. Used strictly to provide the Windows SDK and MSVC libraries.
 
 === Build customization
 Once you installed the toolchain, create a `CMakeUserPresets.json` and inherit from the `importizer`
