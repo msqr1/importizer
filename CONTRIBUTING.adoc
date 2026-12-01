@@ -7,7 +7,7 @@ This page gets you from zero to a working build and hopefully a passing test run
 Everything else lives in link:/docs/[`docs/`].
 
 == Quick start
-=== 1. One-time setup
+=== 1. First-time setup
 * *Linux:* Use Alpine Linux container, see xref:/docs/Building.adoc#linux-pre-setup[Linux pre-setup].
 * *Windows:* Enable
 https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode[Developer Mode] so
@@ -38,6 +38,7 @@ distrobox enter importizer-alpine
 . scripts/setup/Windows.ps1
 ----
 Note the leading `.`: scripts must be sourced, not executed.
+You should add this to your IDE's integrated terminal startup.
 
 === 3. Build and test
 [,bash]

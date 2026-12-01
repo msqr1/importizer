@@ -8,9 +8,9 @@ __cmake_systeminformation
 
 # User files
 /build*/
-/dist*
+/dist*/
+/installation*/
 /CMakeUserPresets.json
 /ClangBuildAnalyzer*
 !/ClangBuildAnalyzer.ini
 **/test/
-!/tests/

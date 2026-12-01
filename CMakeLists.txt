@@ -6,10 +6,10 @@ if(NOT (CMAKE_BUILD_TYPE OR CMAKE_CONFIGURATION_TYPES))
   set(CMAKE_BUILD_TYPE Debug CACHE STRING "" FORCE)
 endif()
 if(CMAKE_BUILD_TYPE AND NOT CMAKE_BUILD_TYPE IN_LIST CMAKE_CONFIGURATION_TYPES)
-  message(FATAL_ERROR "Unknown build type '${CMAKE_BUILD_TYPE}', only Debug/Release is allowed")
+  message(FATAL_ERROR "Unknown build type '${CMAKE_BUILD_TYPE}', only Debug/Release is allowed.")
 endif()
 if(CMAKE_BINARY_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-  message(FATAL_ERROR "In-source build is unsupported")
+  message(FATAL_ERROR "In-source build is unsupported.")
 endif()
 
 set(root "${CMAKE_SOURCE_DIR}")
@@ -25,7 +25,7 @@ option(TRACE_BUILD "Enable build time tracing for something like ClangBuildAnaly
 option(USE_PCH "Use precompiled headers to speed up repeated compilation." FALSE)
 option(LTO_CACHE "Cache ThinLTO results to speed up repeated linking." FALSE)
 set(LTO_CACHE_POLICY "cache_size_bytes=1g" CACHE STRING
-  "Set the ThinLTO cache policy if LTO_CACHE is on, no effect on MacOS.")
+  "Set the ThinLTO cache policy if LTO_CACHE is on. Has no effect on MacOS.")
 
 # Project's common configuration
 add_library(common-config INTERFACE)
@@ -110,8 +110,8 @@ elseif(WIN32 AND arch STREQUAL "amd64")
   target_compile_definitions(common-config INTERFACE _DISABLE_STL_ANNOTATION)
 endif()
 
-# 3rd-party and its utils
-include("${cmakeDir}/3rdParty.cmake")
+# Dependencies utilities
+include("${cmakeDir}/Deps.cmake")
 
 # Utils to speed up builds
 include("${cmakeDir}/BuildSpeedup.cmake")

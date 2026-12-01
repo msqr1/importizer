@@ -18,9 +18,12 @@ usePCH(test-tool)
 
 add_custom_target(test-tool-post-build ALL
   COMMAND "${CMAKE_COMMAND}"
+    "-DBIN_PATH=$<TARGET_FILE:importizer>"
+    "-DPREDICTABLE_DIR=${CMAKE_BINARY_DIR}/importizer"
     "-DCOMPILER=${CMAKE_CXX_COMPILER}"
-    "-DBIN_PATH=$<TARGET_FILE:test-tool>"
-    "-DPREDICTABLE_DIR=${CMAKE_BINARY_DIR}/testing"
+    "-DPRE_EXCLUDE_REGEXES=${preExcludeRegexes}"
+    "-DPOST_EXCLUDE_REGEXES=${postExcludeRegexes}"
+    "-DEXTRA_SEARCH_DIRS=${extraSearchDirs}"
     -P "${scriptsDir}/PostBuild.cmake"
   VERBATIM
   USES_TERMINAL

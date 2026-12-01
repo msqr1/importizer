@@ -43,7 +43,7 @@ auto ErrorLogger::operator()(llvm::ErrorInfoBase const &errInfo) const -> llvm::
 
 #if __has_feature(address_sanitizer)
 extern "C" __attribute__((visibility("default"))) auto __asan_default_options() -> char const * {
-  return ":strict_string_checks=1"
+  return "strict_string_checks=1"
 #ifndef _WIN32
          ":detect_leaks=1"
 #endif

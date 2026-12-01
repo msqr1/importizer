@@ -1,5 +1,5 @@
 = Change log
-:repo-url: https://github.com/msqr1/importizer
+:release-url: https://github.com/msqr1/importizer/releases/tag
 
 Dates are in DD/MM/YYYY formats.
 
@@ -8,7 +8,7 @@ Dates are in DD/MM/YYYY formats.
 === Frontend (user-facing)
 * Removed all 2.0.0 features, restarting from scratch.
 * Added support for using `compile_commands.json` to provide modularizing context for files.
-* Added a `[explicit]` fallback mode for projects without JSON compilation database.
+* Added a `[explicit]` fallback mode for projects without a JSON compilation database.
 * Official supported OS'es and architectures.
 * Official distribution method (Github releases) and formats.
 
@@ -30,21 +30,21 @@ Dates are in DD/MM/YYYY formats.
 |CLI
 |https://github.com/Taywee/args[Taywee/args]
 |https://llvm.org/docs/CommandLine.html[LLVM CommandLine]
-|Already using LLVM, might as well use more of it.
+|Prefer LLVM for centralization.
 
 |Diagnostic
 |https://github.com/fmtlib/fmt[{fmt}]
 |https://llvm.org/doxygen/classllvm_1_1raw__ostream.html[LLVM streams]
-|Already using LLVM, might as well use more of it.
+|Prefer LLVM for centralization.
 
 |Configuration file
 |https://github.com/marzer/tomlplusplus[marzer/toml{plus}{plus}]
 |https://llvm.org/docs/YamlIO.html[LLVM YAML I/O]
-|Already using LLVM, might as well use more of it.
+|Prefer LLVM for centralization.
 |===
 
 [#2-0-0]
-== link:{repo-url}/releases/tag/2.0.0[2.0.0] - 24/02/2025
+== link:{release-url}/2.0.0[2.0.0] - 24/02/2025
 === Breaking changes
 * Renamed `includeGuardPat` to `includeGuard`.
 * Changed TOML transitional mode to `[transitional]` (was `[Transitional]`) to match the
@@ -72,14 +72,14 @@ Eliminated condition generation for local includes in transitional mode.
 https://github.com/Taywee/args[Taywee/args] to avoid `std::any` issues on Windows Clang #13.
 
 [#1.1.0]
-== link:{repo-url}/releases/tag/1.1.0[1.1.0] - 12/02/2025
+== link:{release-url}/1.1.0[1.1.0] - 12/02/2025
 * Added a shared directive section in transitional mode to shorten the preamble.
 * Added support for umbrella headers by converting includes to `export import` instead of plain
 `import`.
 * Bump PCRE2 to 10.45.
 
 [#1-0-1]
-== link:{repo-url}/releases/tag/1.0.1[1.0.1] - 05/02/2025
+== link:{release-url}/1.0.1[1.0.1] - 05/02/2025
 * Fixed `includeGuardPat` to match the entire string required for a guard.
 * Corrected `CondMinimizer` to skip only skippable `#if` statements rather than all of them.
 * Resolved an issue with raw string handling where the first `(` wasn't properly skipped.
@@ -90,5 +90,5 @@ earliest `#endif`).
 * Updated dependencies: bumped libfmt to 11.1.3, PCRE2 to 10.45-RC1, and Argparse to 3.2.
 
 [#1-0-0]
-== link:{repo-url}/releases/tag/1.0.0[1.0.0] - 31/01/2025
+== link:{release-url}/1.0.0[1.0.0] - 31/01/2025
 First release.

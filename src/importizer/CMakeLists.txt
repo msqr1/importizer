@@ -28,48 +28,34 @@ usePCH(importizer)
 
 add_custom_target(importizer-post-build ALL
   COMMAND "${CMAKE_COMMAND}"
-    "-DCOMPILER=${CMAKE_CXX_COMPILER}"
     "-DBIN_PATH=$<TARGET_FILE:importizer>"
     "-DPREDICTABLE_DIR=${CMAKE_BINARY_DIR}/importizer"
+    "-DCOMPILER=${CMAKE_CXX_COMPILER}"
+    "-DPRE_EXCLUDE_REGEXES=${preExcludeRegexes}"
+    "-DPOST_EXCLUDE_REGEXES=${postExcludeRegexes}"
+    "-DEXTRA_SEARCH_DIRS=${extraSearchDirs}"
     -P "${scriptsDir}/PostBuild.cmake"
   VERBATIM
   USES_TERMINAL
 )
 add_dependencies(importizer-post-build importizer)
 
-if(LINUX)
-  # Install CStdlib because already having musl is rare (added /lib).
-  install(
-    TARGETS importizer
-    DESTINATION .
-    RUNTIME_DEPENDENCIES
-    DIRECTORIES /lib
-  )
-elseif(WIN32)
-  # Exclude Windows UCRT, every Windows machine have it.
-  # Deps are already next to the binary from post-build, so CMake install(RUNTIME_DEPENDENCIES)
-  # grabs them there without needing libLocations
-  install(
-    TARGETS importizer
-    DESTINATION .
-    RUNTIME_DEPENDENCIES
-    PRE_EXCLUDE_REGEXES
-      [[^api-ms-.*]]
-      [[^ext-ms-.*]]
-    POST_EXCLUDE_REGEXES
-      [[^.*[\\/]system32[\\/].*]]
-  )
-elseif(APPLE)
-  # Exclude MacOS CStdlib and CxxStdlib, every MacOS machine have them.
-  install(
-    TARGETS importizer
-    DESTINATION .
-    RUNTIME_DEPENDENCIES
-    PRE_EXCLUDE_REGEXES
-      [[^libSystem\.B\.dylib]]
-      [[^libc\+\+\.1\.dylib]]
-  )
-endif()
+install(
+  TARGETS importizer
+  CONFIGURATIONS Debug
+  DESTINATION .
+  RUNTIME_DEPENDENCIES
+  PRE_EXCLUDE_REGEXES ${preExcludeRegexes}
+  POST_EXCLUDE_REGEXES ${postExcludeRegexes}
+  DIRECTORIES ${extraSearchDirs}
+)
+
+# Release build should not have any dependencies (standalone)
+install(
+  TARGETS importizer
+  CONFIGURATIONS Release
+  DESTINATION .
+)
 install(CODE "
 set(binPath \"\${CMAKE_INSTALL_PREFIX}/$<TARGET_FILE_NAME:importizer>\")
 include(\"${scriptsDir}/PostInstall.cmake\")
