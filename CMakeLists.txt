@@ -110,10 +110,7 @@ elseif(WIN32 AND arch STREQUAL "amd64")
   target_compile_definitions(common-config INTERFACE _DISABLE_STL_ANNOTATION)
 endif()
 
-# Dependencies utilities
-include("${cmakeDir}/Deps.cmake")
-
-# Utils to speed up builds
+include("${cmakeDir}/BuildDeps.cmake")
 include("${cmakeDir}/BuildSpeedup.cmake")
 
 if(POLICY CMP0207)

@@ -113,9 +113,7 @@ jobs:
       - name: Upload distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # 7.0.2
         with:
-          # If we upload the directory, unarchiving results in a directory, but we want the files
-          path: dists/*
-
+          path: dists/* # "/*" makes a tar bomb (intentional)
           name: importizer-${{ matrix.os }}-${{ matrix.arch }}
           retention-days: 1
           if-no-files-found: error

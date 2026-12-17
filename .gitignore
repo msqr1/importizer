@@ -1,9 +1,9 @@
-# Auto-generated
+# Generated
 /.vscode
 /.vs
 /.zed
 /.cache
-__cmake_systeminformation
+/__cmake_systeminformation
 /3rd-party
 
 # User files

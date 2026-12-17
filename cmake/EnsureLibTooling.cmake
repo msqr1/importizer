@@ -70,7 +70,7 @@ if(NOT DEFINED ENV{GH_TOKEN})
   message(FATAL_ERROR "Missing GH_TOKEN environment variable.")
 endif()
 
-find_program(ghCLI NAMES gh REQUIRED)
+find_program(gh_EXECUTABLE NAMES gh REQUIRED)
 
 file(MAKE_DIRECTORY "${3rdPartyDir}")
 set(LLVMProjSrc "${3rdPartyDir}/llvm-proj-src")
@@ -145,7 +145,7 @@ file(ARCHIVE_CREATE
   COMPRESSION Zstd
   COMPRESSION_LEVEL 19
 )
-execute_process(COMMAND gh release upload "libtooling-${v}" "${arFile}" --clobber -R "${repo}")
+execute_process(COMMAND "${gh_EXECUTABLE}" release upload "libtooling-${v}" "${arFile}" --clobber -R "${repo}")
 file(REMOVE "${arFile}")
 
 endblock()

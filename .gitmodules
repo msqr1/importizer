@@ -1,0 +1,3 @@
+[submodule "tests/ninja/in"]
+	path = tests/ninja/in
+	url = https://github.com/ninja-build/ninja

@@ -7,8 +7,9 @@ top-to-bottom view of Modules.
 
 == Use cases
 === Projects without public headers/API
-Tools such as importizer, CMake, ninja, etc can completely modularized because there's no public API
-to break.
+Tools such as importizer, https://github.com/ninja-build/ninja[ninja],
+https://github.com/cppcheck-opensource/cppcheck[cppcheck] etc can completely modularized because
+there's no public API to break.
 This is our primary target for 3.0.0.
 
 === Header-only libraries
